@@ -232,8 +232,8 @@ You write these, and Claude reviews them. Each is small, has no screen code, and
 | Function | What it does | What you learn |
 |---|---|---|
 | `calculateStats(results)` | Produces the numbers in F9 | Edge cases and unit tests |
-| `scoreResult(ruleset, players)` | Adds up category scores and suggests places, with ties and lowest-score-wins | Sorting with a custom rule, like a `Comparator` in Java, and rejecting a blank instead of reading it as zero |
-| `validateResult(input)` | Rejects bad dates, places, categories, player lists and lengths | Never trusting input from the client |
+| `scoreResult(ruleset, mode, players)` | Adds up category scores and suggests places, with ties and lowest-score-wins | Sorting with a custom rule, like a `Comparator` in Java, and rejecting a blank instead of reading it as zero |
+| `validateResult(input, context)` | Rejects bad dates, places, categories, player lists and lengths | Never trusting input from the client |
 | `viewResult(viewer, result, friendLinks, visibility)` | Returns only the parts this viewer may see, or nothing | Authorization, refusing by default, and hiding single fields |
 | `nextPlayerState(state, actor, action)` | Moves a player between waiting, confirmed and declined, and rejects illegal moves | A state machine. It is the same idea as an `enum` and `switch` in C or Java. |
 | `makeFriendCode()` | Creates a random code | Why C's `rand()` is unsafe here, and how to calculate how long guessing takes |
